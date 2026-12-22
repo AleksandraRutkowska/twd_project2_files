@@ -122,7 +122,7 @@ server <- function(input, output) {
   })
 
 
-  ### Wykres słupkowy ###
+  
   output$bar_plot <- renderPlotly({
     req(input$osoby)
 
