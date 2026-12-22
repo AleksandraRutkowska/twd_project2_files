@@ -3,7 +3,10 @@ library(dplyr)
 library(ggplot2)
 library(readr)
 
-pliki <- list.files(".", pattern = "^pliki_.*\\.csv$", full.names = TRUE) |>
+pliki <- c("pliki_Matylda_Windows.csv",
+           "pliki_Ola_Mac.csv",
+           "pliki_Oliwia_Windows.csv",
+           "pliki_Stanislaw_Windows.csv") |>
   lapply(read_csv, show_col_types = FALSE) |>
   lapply(select, osoba, folder_glowny, rozszerzenie, rozmiar_mb) |>
   bind_rows()
@@ -52,9 +55,9 @@ server <- function(input, output) {
     ggplot(dane(), aes(x = osoba, y = procent, fill = folder_glowny)) +
       geom_col() +
       coord_flip() +
-      scale_fill_manual(values = c(Desktop = "#FF8FB1",
-                                   Documents = "#C2185B",
-                                   Downloads = "#880E4F")) +
+      scale_fill_manual(values = c(Desktop = "#F8BBD0",
+                                   Documents = "#E91E63",
+                                   Downloads = "#6A0032")) +
       labs(x = NULL, y = "Udział w plikach danej osoby (%)", fill = "Folder") +
       theme_minimal(base_size = 16)
   })
