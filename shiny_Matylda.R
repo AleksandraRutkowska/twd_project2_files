@@ -104,7 +104,7 @@ server <- function(input, output, session) {
       os_x_tytul <- "Łączny rozmiar (GB)"
       sufiks <- " GB"
       hover_tekst <- paste0(
-        "<b>%{y}</b> — %{fullData.name}<br>",
+        "<b>%{y}</b> - %{fullData.name}<br>",
         "Rozmiar: %{x:.2f} GB<br>",
         "Liczba plików: %{customdata}",
         "<extra></extra>"
@@ -114,7 +114,7 @@ server <- function(input, output, session) {
       os_x_tytul <- "Udział w łącznym rozmiarze plików (%)"
       sufiks <- "%"
       hover_tekst <- paste0(
-        "<b>%{y}</b> — %{fullData.name}<br>",
+        "<b>%{y}</b> - %{fullData.name}<br>",
         "Udział: %{x:.2f}%<br>",
         "Liczba plików: %{customdata}",
         "<extra></extra>"
@@ -124,7 +124,7 @@ server <- function(input, output, session) {
       os_x_tytul <- "Liczba plików"
       sufiks <- ""
       hover_tekst <- paste0(
-        "<b>%{y}</b> — %{fullData.name}<br>",
+        "<b>%{y}</b> - %{fullData.name}<br>",
         "Liczba plików: %{x} szt.",
         "<extra></extra>"
       )
@@ -143,7 +143,7 @@ server <- function(input, output, session) {
     ) %>%
       layout(
         barmode = "stack",
-        title = paste("Cyfrowe śmieci według kategorii —", input$folder),
+        title = paste("Cyfrowe śmieci według kategorii -", input$folder),
         xaxis = list(title = os_x_tytul, ticksuffix = sufiks),
         yaxis = list(title = "", categoryorder = "total ascending"),
         legend = list(title = list(text = "Kategoria"))
